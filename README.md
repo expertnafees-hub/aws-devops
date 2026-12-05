@@ -22,25 +22,24 @@ Designed around the operational gravity and precision of developer tooling (GitH
 
 ---
 
-## 🏗️ 16 Platform Sections
+## 🏗️ Platform Sections
 
-1. **Top Diagnostic Line:** Sticky telemetry beacon displaying AWS Control Plane status, region (`us-east-1a`), latency (`18ms`), Terraform lock status (`S3_LOCKED`), and agent version.
 2. **Navigation Bar:** Sticky header with `NR.` monogram, live availability beacon, smooth-scrolling section links, GitHub profile link, and responsive mobile drawer.
 3. **Hero Section:** Core value proposition (*"Building reliable infrastructure. Automating everything else."*), career evolution note, primary CTAs, and verified tooling badges.
-4. **Interactive Production Terminal:** Sequential boot animation simulating Terraform dry-runs and automated deployments, plus an interactive input terminal.
+4. **Interactive Terminal:** Simulated Terraform and deploy output, labeled as simulated, plus an interactive input terminal.
 5. **Infrastructure Overview:** 4 telemetry metric cards covering AWS Platform, IaC Terraform, Automated CI/CD, and Docker & K8s.
 6. **Engineering Journey (DAG Graph):** 4-stage directed acyclic graph tracing the progression from AI Automation Engineering to Cloud Infrastructure & DevOps.
 7. **Engineering Stack:** 6 domain taxonomies (Cloud, IaC, Containers, CI/CD, Systems, Automation) with interactive status filtering (`proficient`, `learning`, `planned`).
-8. **Featured Infrastructure Projects:** 4 in-depth case studies with topology schematics, production metrics, and an interactive technical breakdown modal.
+8. **Featured Infrastructure Projects:** 4 case studies of the public repositories, each stating what has and hasn't been deployed.
 9. **Architecture Lab:** 4 interactive systems with animated SVG flow paths and a clickable telemetry inspector drawer.
 10. **DevOps Delivery Pipeline:** 7-stage horizontal progression detailing the path from feature branch commit to CloudWatch alarm monitoring.
 11. **Engineering Principles:** 4 system tenets (*Automate Repetitive Work*, *Infrastructure as Code*, *Reliability Over Complexity*, *Security by Default*).
 12. **Currently Building Tracker:** File-tree curriculum tracker displaying real-time commit activity and active learning tracks.
 13. **Engineering Logs:** 5 deep-dive technical articles with a dedicated modal reader.
-14. **GitHub / Building in Public:** Year-long commit activity heatmap and 4 structured repository cards.
+14. **GitHub / Building in Public:** Cards for the public repositories, with no invented stars or activity data.
 15. **Certifications & Continuous Learning:** AWS Solutions Architect Associate target, Terraform Associate, and Linux administration competencies with domain progress bars.
 16. **Contact CTA & Terminal Echo:** Direct message dispatcher modal, social connections, and command line echo output (*"Build. Automate. Scale."*).
-17. **Footer:** System normal status, telemetry version `v2.4.0`, region, and infrastructure disclosures.
+17. **Footer:** Stack and hosting disclosures.
 
 ---
 
@@ -68,8 +67,8 @@ Designed around the operational gravity and precision of developer tooling (GitH
 ### Quick Start
 ```bash
 # Clone the repository
-git clone https://github.com/expertnafees-hub/engineering-portfolio.git
-cd engineering-portfolio
+git clone https://github.com/expertnafees-hub/aws-devops.git
+cd aws-devops
 
 # Install dependencies
 npm install
