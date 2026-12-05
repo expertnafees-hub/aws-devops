@@ -10,7 +10,6 @@ on:
   workflow_dispatch:
 
 permissions:
-  id-token: write # Required for AWS OIDC authentication
   contents: read
 
 concurrency:
@@ -43,14 +42,16 @@ jobs:
       - name: Build Production Bundle
         run: npm run build
 
-      - name: DevSecOps Vulnerability Scan (Trivy)
-        uses: aquasecurity/trivy-action@master
+      - name: Trivy vulnerability scan
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         with:
+          version: 'v0.77.0'
           scan-type: 'fs'
+          scan-ref: '.'
           ignore-unfixed: true
           format: 'table'
           severity: 'CRITICAL,HIGH'
-          exit-code: '0'
+          exit-code: '1'
 
       - name: Archive Production Artifacts
         if: github.ref == 'refs/heads/main'
@@ -68,74 +69,19 @@ jobs:
     permissions:
       id-token: write
       contents: read
-    env:
-      HAS_AWS_ACCESS_KEY: ${{ secrets.AWS_ACCESS_KEY_ID }}
     steps:
-      - name: Download Build Artifacts
+      - name: Download build artifacts
         uses: actions/download-artifact@v4
         with:
           name: dist-artifacts
           path: dist
 
-      - name: Inspect GitHub Actions OIDC Token Claims (Diagnostic)
-        if: env.HAS_AWS_ACCESS_KEY == ''
-        continue-on-error: true
-        run: |
-          echo "::group::GitHub Actions OIDC Claims Diagnostic"
-          if [ -z "$ACTIONS_ID_TOKEN_REQUEST_TOKEN" ] || [ -z "$ACTIONS_ID_TOKEN_REQUEST_URL" ]; then
-            echo "WARN: OIDC token request environment variables not available."
-          else
-            echo "Requesting OIDC token with audience 'sts.amazonaws.com'..."
-            SEP="?"
-            if [[ "$ACTIONS_ID_TOKEN_REQUEST_URL" == *"?"* ]]; then
-              SEP="&"
-            fi
-            TOKEN_RESP=$(curl -sS -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "${ACTIONS_ID_TOKEN_REQUEST_URL}${SEP}audience=sts.amazonaws.com" 2>/dev/null || true)
-            echo "$TOKEN_RESP" | node -e '
-              let d = "";
-              process.stdin.on("data", c => d += c);
-              process.stdin.on("end", () => {
-                try {
-                  const resp = JSON.parse(d);
-                  if (!resp.value) {
-                    console.log("WARN: No value token found in OIDC response:", d);
-                    return;
-                  }
-                  const parts = resp.value.split(".");
-                  if (parts.length >= 2) {
-                    const claims = JSON.parse(Buffer.from(parts[1], "base64url").toString("utf8"));
-                    console.log("Decoded GitHub OIDC Claims:");
-                    console.log("  sub:        " + claims.sub);
-                    console.log("  aud:        " + JSON.stringify(claims.aud));
-                    console.log("  repository: " + claims.repository);
-                    console.log("  repo_id:    " + claims.repository_id);
-                    console.log("  owner:      " + claims.repository_owner);
-                    console.log("  ref:        " + claims.ref);
-                    console.log("  actor:      " + claims.actor);
-                  }
-                } catch (e) {
-                  console.log("Failed to parse OIDC response or JWT payload:", e.message);
-                }
-              });
-            '
-          fi
-          echo "::endgroup::"
-
-      - name: Configure AWS Credentials via OIDC
-        if: env.HAS_AWS_ACCESS_KEY == ''
+      - name: Configure AWS credentials (OIDC)
         uses: aws-actions/configure-aws-credentials@v4
         with:
           role-to-assume: ${{ secrets.AWS_OIDC_ROLE_ARN }}
           aws-region: us-east-1
           audience: sts.amazonaws.com
-
-      - name: Configure AWS Credentials via Access Keys
-        if: env.HAS_AWS_ACCESS_KEY != ''
-        uses: aws-actions/configure-aws-credentials@v4
-        with:
-          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
-          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
-          aws-region: us-east-1
 
       - name: Sync Static Assets to S3 (Immutable Cache)
         run: |
@@ -152,7 +98,7 @@ jobs:
             --delete \
             --cache-control "public,max-age=0,must-revalidate"
 
-      - name: Invalidate CloudFront Selective Edge Caches (FinOps Compliant)
+      - name: Invalidate changed entry points in CloudFront
         run: |
           echo "Creating targeted CloudFront cache invalidation for dynamic entry points..."
           INVALIDATION_ID=$(aws cloudfront create-invalidation \
@@ -160,4 +106,4 @@ jobs:
             --paths "/index.html" "/robots.txt" "/sitemap.xml" \
             --query "Invalidation.Id" \
             --output text)
-          echo "FinOps Invalidation created: ${INVALIDATION_ID}"
+          echo "Invalidation created: ${INVALIDATION_ID}"

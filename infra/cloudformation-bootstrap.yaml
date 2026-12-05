@@ -219,11 +219,7 @@ Resources:
             Condition:
               StringEquals:
                 'token.actions.githubusercontent.com:aud': 'sts.amazonaws.com'
-                'token.actions.githubusercontent.com:repository': 'expertnafees-hub/aws-devops'
-              StringLike:
-                'token.actions.githubusercontent.com:sub':
-                  - 'repo:expertnafees-hub/aws-devops:*'
-                  - 'repo:expertnafees-hub@*/aws-devops@*:*'
+                'token.actions.githubusercontent.com:sub': !Sub 'repo:${GitHubRepo}:ref:refs/heads/main'
       Policies:
         - PolicyName: S3AndCloudFrontDeploymentPolicy
           PolicyDocument:
