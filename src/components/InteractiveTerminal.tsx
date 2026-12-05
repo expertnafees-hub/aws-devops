@@ -78,7 +78,7 @@ export const InteractiveTerminal: React.FC = () => {
             <div>• <span className="text-primary font-bold">deploy</span> - Run zero-downtime rolling deployment</div>
             <div>• <span className="text-primary font-bold">skills</span> - Verified infrastructure tooling</div>
             <div>• <span className="text-primary font-bold">status</span> - Cloud control plane health check</div>
-            <div>• <span className="text-primary font-bold">uptime</span> - Production reliability metric</div>
+            <div>• <span className="text-primary font-bold">uptime</span> - What is monitored on this site</div>
             <div>• <span className="text-primary font-bold">contact</span> - Direct connection endpoints</div>
             <div>• <span className="text-primary font-bold">clear</span> - Clear terminal session history</div>
           </div>
@@ -107,9 +107,9 @@ export const InteractiveTerminal: React.FC = () => {
       case 'terraform plan':
         output = (
           <div className="text-on-surface-variant space-y-0.5">
-            <div className="text-secondary">aws_vpc.production: Refreshing state... [id=vpc-0a883e]</div>
-            <div className="text-secondary">aws_eks_cluster.core_fleet: Refreshing state... [id=eks-prod-fleet]</div>
-            <div className="text-tertiary font-bold">Plan: 12 to add, 0 to change, 0 to destroy. (Zero drift verified)</div>
+            <div className="text-outline">(simulated output, not a real plan)</div>
+            <div className="text-secondary">aws_vpc.main: Refreshing state...</div>
+            <div className="text-tertiary font-bold">Plan: 12 to add, 0 to change, 0 to destroy.</div>
           </div>
         );
         break;
@@ -119,10 +119,10 @@ export const InteractiveTerminal: React.FC = () => {
       case 'deploy --production --verified':
         output = (
           <div className="space-y-1">
-            <div className="text-secondary">[1/3] Triggering GitHub Actions OIDC workflow...</div>
-            <div className="text-primary">[2/3] Building distroless Docker image (layer cache hit: 98%)...</div>
-            <div className="text-tertiary font-medium">[3/3] TargetGroup health checks passed (100% healthy nodes in us-east-1a &amp; us-east-1b).</div>
-            <div className="text-tertiary font-bold">[SUCCESS] Zero-downtime rolling update complete.</div>
+            <div className="text-outline">(simulated. The real pipeline is .github/workflows/deploy.yml in this repo)</div>
+            <div className="text-secondary">[1/3] Type-check, build, policy gate, Trivy scan</div>
+            <div className="text-primary">[2/3] Assume IAM role through GitHub OIDC</div>
+            <div className="text-tertiary font-bold">[3/3] Sync to S3 and invalidate 3 CloudFront paths</div>
           </div>
         );
         break;
@@ -139,7 +139,7 @@ export const InteractiveTerminal: React.FC = () => {
         output = (
           <div className="text-tertiary flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-tertiary animate-pulse"></span>
-            <span>All systems operational: AWS Control Plane ONLINE, S3 State Locked, 0 Incidents in 90 days.</span>
+            <span>This site is a static build on S3 + CloudFront. No live metrics are shown here.</span>
           </div>
         );
         break;
@@ -147,7 +147,7 @@ export const InteractiveTerminal: React.FC = () => {
       case 'uptime':
         output = (
           <div className="text-secondary">
-            Cluster Uptime: 99.99% Availability | Mean Time to Recovery (MTTR): &lt; 45 seconds.
+            No uptime figure is published. CloudWatch alarms on CloudFront 4xx and 5xx rates send email alerts.
           </div>
         );
         break;

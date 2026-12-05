@@ -3,43 +3,43 @@ import { GitRepository } from '../types';
 export const githubRepositories: GitRepository[] = [
   {
     name: 'aws-three-tier-architecture',
-    description: 'Enterprise AWS 3-tier architecture: Zero-SSH SSM access, Route 53/ACM TLS 1.3 HTTPS, chaos-tested ASG self-healing, and CloudWatch full-stack telemetry.',
-    stars: 24,
-    language: 'HCL / Terraform',
+    description: 'Multi-AZ Terraform foundation: private auto-scaled EC2 with no SSH, isolated RDS with an RDS-managed password, CloudWatch alarms. Sandbox deploy verified.',
+    stars: 0,
+    language: 'HCL',
     languageColor: '#ff9900',
     branch: 'main',
-    updatedAt: 'Updated today',
+    updatedAt: 'Dec 2026',
     githubUrl: 'https://github.com/expertnafees-hub/aws-three-tier-architecture'
   },
   {
-    name: 'terraform-aws-infrastructure',
-    description: 'Reusable Terraform modules for isolated networking, IAM role delegation, CloudWatch alarms, and KMS-encrypted remote state storage.',
-    stars: 18,
-    language: 'HCL',
+    name: 'aws-devops',
+    description: 'This site: private S3 behind CloudFront with OAC and WAF, deployed by GitHub Actions through OIDC with no stored AWS keys.',
+    stars: 0,
+    language: 'TypeScript',
     languageColor: '#22d3ee',
     branch: 'main',
-    updatedAt: 'Updated 5 days ago',
-    githubUrl: 'https://github.com/expertnafees-hub/terraform-aws-infrastructure'
+    updatedAt: 'Dec 2026',
+    githubUrl: 'https://github.com/expertnafees-hub/aws-devops'
   },
   {
-    name: 'docker-cicd-pipeline',
-    description: 'Continuous delivery configuration with GitHub Actions, linting matrices, multi-stage Docker builds, and Amazon ECS continuous rollout triggers.',
-    stars: 15,
-    language: 'YAML / Docker',
+    name: 'aws-eks-terraform-platform',
+    description: 'Five Terraform modules for a private EKS cluster with IRSA, Traefik and cert-manager. Validated in CI, not yet deployed.',
+    stars: 0,
+    language: 'HCL',
     languageColor: '#3fb950',
     branch: 'main',
-    updatedAt: 'Updated 1 week ago',
-    githubUrl: 'https://github.com/expertnafees-hub/docker-cicd-pipeline'
+    updatedAt: 'Sep 2026',
+    githubUrl: 'https://github.com/expertnafees-hub/aws-eks-terraform-platform'
   },
   {
-    name: 'aws-networking-labs',
-    description: 'Hands-on bash and python scripts for inspecting subnet routing, testing latency between VPC peering links, and verifying firewall security group rules.',
-    stars: 12,
-    language: 'Shell / Python',
+    name: 'gitops-platform-config',
+    description: 'Digest-only Helm chart and Argo CD definitions for promoting one image through dev, staging and production by pull request.',
+    stars: 0,
+    language: 'Helm / Shell',
     languageColor: '#ffc082',
     branch: 'main',
-    updatedAt: 'Updated 2 weeks ago',
-    githubUrl: 'https://github.com/expertnafees-hub/aws-networking-labs'
+    updatedAt: 'Dec 2026',
+    githubUrl: 'https://github.com/expertnafees-hub/gitops-platform-config'
   }
 ];
 

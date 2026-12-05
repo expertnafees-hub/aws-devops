@@ -1,5 +1,4 @@
 import React from 'react';
-import { TopDiagnosticLine } from '../components/TopDiagnosticLine';
 import { Navbar } from '../components/Navbar';
 import { Footer } from '../components/Footer';
 
@@ -12,8 +11,6 @@ export const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
     <div className="min-h-screen bg-surface text-on-surface flex flex-col selection:bg-primary-container selection:text-on-primary">
       {/* Unified Sticky Header Container */}
       <div className="sticky top-0 z-50 w-full">
-        {/* 1. Top Diagnostic Line */}
-        <TopDiagnosticLine />
         {/* 2. Sticky Navigation Bar */}
         <Navbar />
       </div>

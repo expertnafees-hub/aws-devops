@@ -11,8 +11,7 @@ export const Footer: React.FC = () => {
         {/* Left Side: System Telemetry & Disclosures */}
         <div className="flex flex-wrap items-center justify-center md:justify-start gap-2 font-mono text-xs text-on-surface-variant">
           <span className="inline-flex items-center gap-1.5 text-tertiary font-medium">
-            <span className="inline-block h-2 w-2 rounded-full bg-tertiary"></span>
-            <span>System Normal</span>
+            <span>Nafees Ur Rehman</span>
           </span>
           <span className="text-outline-variant">•</span>
           <span>Built with React &amp; TypeScript</span>
@@ -28,7 +27,6 @@ export const Footer: React.FC = () => {
 
         {/* Right Side: Version & Region Badge */}
         <div className="flex items-center gap-3 font-mono text-xs text-on-surface-variant">
-          <span className="uppercase tracking-widest text-[10px]">Telemetry v2.4.0</span>
           <div className="px-2 py-0.5 rounded bg-surface-container border border-cardBorder font-mono text-xs text-secondary">
             us-east-1
           </div>

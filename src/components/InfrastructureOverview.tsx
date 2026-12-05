@@ -6,38 +6,38 @@ export const InfrastructureOverview: React.FC = () => {
     {
       title: 'AWS Cloud Platform',
       icon: Cloud,
-      status: 'OPERATIONAL',
-      statusType: 'pulse',
+      status: 'SANDBOX VERIFIED',
+      statusType: 'static',
       statusColor: 'text-tertiary bg-tertiary/10 border-tertiary/30',
-      metric: '14 Services',
-      description: 'Multi-AZ Resilient Architecture (VPC, ECS, RDS, CloudFront, Route53)'
+      metric: 'Multi-AZ',
+      description: 'VPC, ALB, EC2 Auto Scaling, RDS, CloudFront, WAF, Route 53'
     },
     {
       title: 'IaC Terraform',
       icon: Code,
-      status: 'SYNCHRONIZED',
+      status: 'IN CI',
       statusType: 'static',
       statusColor: 'text-secondary bg-secondary/10 border-secondary/30',
-      metric: 'v1.8+ Declarative',
-      description: 'Remote S3 Backend with DynamoDB State Locking & KMS encryption'
+      metric: 'Terraform',
+      description: 'fmt, validate and tfsec on every PR; S3 state with native locking'
     },
     {
       title: 'Automated CI/CD',
       icon: Rocket,
-      status: '99.8% STABLE',
+      status: 'LIVE',
       statusType: 'static',
       statusColor: 'text-tertiary bg-tertiary/10 border-tertiary/30',
-      metric: '4.2m Deploy',
-      description: 'GitHub Actions, Docker BuildKit, Automated ECR push & ECS rollout'
+      metric: 'OIDC',
+      description: 'GitHub Actions deploys this site to AWS with no stored keys'
     },
     {
       title: 'Docker & K8s',
       icon: Boxes,
-      status: 'RUNNING',
+      status: 'NOT DEPLOYED',
       statusType: 'static',
       statusColor: 'text-primary bg-primary/10 border-primary/30',
-      metric: 'ECS + EKS',
-      description: 'Microservices containerization with zero-downtime blue/green rollouts'
+      metric: 'EKS + Helm',
+      description: 'Hardened containers, digest-pinned Helm chart, Argo CD definitions'
     },
   ];
 

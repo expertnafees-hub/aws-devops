@@ -1,5 +1,4 @@
 import React from 'react';
-import { TopDiagnosticLine } from './components/TopDiagnosticLine';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { InfrastructureOverview } from './components/InfrastructureOverview';
@@ -19,9 +18,6 @@ import { Footer } from './components/Footer';
 export const App: React.FC = () => {
   return (
     <div className="min-h-screen bg-surface text-on-surface flex flex-col selection:bg-primary-container selection:text-on-primary">
-      {/* 1. Top Diagnostic Line */}
-      <TopDiagnosticLine />
-
       {/* 2. Sticky Navigation Header */}
       <Navbar />
 

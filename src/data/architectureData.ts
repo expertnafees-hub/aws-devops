@@ -4,7 +4,7 @@ export const architectureData: ArchitectureSystem[] = [
   {
     id: 'system-01',
     systemNumber: 'SYSTEM_01',
-    badge: '99.99% RESILIENT',
+    badge: 'REFERENCE DESIGN',
     badgeColor: 'tertiary',
     title: 'Highly Available Web Platform',
     description: 'Global edge routing with AWS Route 53 latency DNS, CloudFront caching, ALB layer-7 traffic distribution across 2 AZs, and automated recovery EC2 fleets.',
